@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conferir Bolão Mega da Virada</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #0a7d3b;
+    }
+    p {
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #0a7d3b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #096a32;
+    }
+    .resultado {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f0f8f4;
+    }
+    .jogo {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Conferir Bolão Mega da Virada</h1>
+    <p>Digite os <strong>6 números sorteados</strong> (separados por vírgula) e confira se algum jogo do seu bolão foi premiado.</p>
+
+    <input id="sorteio" placeholder="Ex: 04, 09, 14, 21, 22, 26" />
+    <button onclick="conferir()">Conferir resultado</button>
+
+    <div id="resultado" class="resultado" style="display:none"></div>
+  </div>
+
+  <script>
+    // Jogos do seu comprovante
+    const jogos = [
+      [4, 9, 14, 21, 22, 26, 29],
+      [2, 20, 25, 44, 47, 50, 54],
+      [1, 14, 25, 29, 47, 49, 55],
+      [7, 8, 11, 18, 45, 47, 50]
+    ];
+
+    function conferir() {
+      const sorteioInput = document.getElementById('sorteio').value;
+      const numerosSorteados = sorteioInput
+        .split(',')
+        .map(n => parseInt(n.trim()))
+        .filter(n => !isNaN(n));
+
+      if (numerosSorteados.length !== 6) {
+        alert('Digite exatamente 6 números.');
+        return;
+      }
+
+      let html = '<h3>Resultado:</h3>';
+
+      jogos.forEach((jogo, index) => {
+        const acertos = jogo.filter(n => numerosSorteados.includes(n));
+        let premio = 'Não premiado';
+
+        if (acertos.length === 6) premio = '🎉 SENA (MEGA DA VIRADA!)';
+        else if (acertos.length === 5) premio = '✨ QUINA';
+        else if (acertos.length === 4) premio = '⭐ QUADRA';
+
+        html += `
+          <div class="jogo">
+            <strong>Jogo ${index + 1}:</strong><br>
+            Números: ${jogo.join(', ')}<br>
+            Acertos: ${acertos.length} (${acertos.join(', ') || 'nenhum'})<br>
+            <strong>${premio}</strong>
+          </div>
+          <hr />
+        `;
+      });
+
+      const resultadoDiv = document.getElementById('resultado');
+      resultadoDiv.innerHTML = html;
+      resultadoDiv.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
